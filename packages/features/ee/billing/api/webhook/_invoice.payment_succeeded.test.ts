@@ -15,6 +15,11 @@ vi.mock("../../service/proration/MonthlyProrationService", () => ({
 describe("invoice.payment_succeeded webhook", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    handleProrationPaymentSuccess.mockResolvedValue({
+      success: true,
+      prorationId: "pr_123",
+      seatsApplied: 5,
+    });
   });
 
   it("marks proration as charged when line item is present", async () => {
@@ -33,7 +38,7 @@ describe("invoice.payment_succeeded webhook", () => {
     const result = await handler(data);
 
     expect(handleProrationPaymentSuccess).toHaveBeenCalledWith("pr_123");
-    expect(result).toEqual({ success: true });
+    expect(result).toEqual({ success: true, prorationId: "pr_123", seatsApplied: 5 });
   });
 
   it("skips when no proration line item exists", async () => {

@@ -25,11 +25,11 @@ const handler = async (data: Data) => {
 
   const prorationService = new MonthlyProrationService();
 
-  await prorationService.handleProrationPaymentSuccess(prorationId);
+  const result = await prorationService.handleProrationPaymentSuccess(prorationId);
 
-  log.info(`proration ${prorationId} marked as charged`);
+  log.info(`proration ${prorationId} marked as charged`, { seatsApplied: result.seatsApplied });
 
-  return { success: true };
+  return { success: true, prorationId, seatsApplied: result.seatsApplied };
 };
 
 export default handler;

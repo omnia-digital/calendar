@@ -404,7 +404,7 @@ export class MonthlyProrationService {
     }
   }
 
-  async handleProrationPaymentSuccess(prorationId: string) {
+  async handleProrationPaymentSuccess(prorationId: string): Promise<{ success: boolean; prorationId: string; seatsApplied: number }> {
     const proration = await this.prorationRepository.findById(prorationId);
     if (!proration) {
       throw new Error(`Proration ${prorationId} not found`);
@@ -432,6 +432,8 @@ export class MonthlyProrationService {
       const isOrganization = !!proration.organizationBillingId;
       await this.teamRepository.updatePaidSeats(proration.teamId, isOrganization, billingId, seatsToApply);
     }
+
+    return { success: true, prorationId, seatsApplied: seatsToApply };
   }
 
   async handleProrationPaymentFailure(params: { prorationId: string; reason: string }) {

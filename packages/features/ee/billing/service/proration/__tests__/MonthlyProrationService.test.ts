@@ -459,8 +459,13 @@ describe("MonthlyProrationService", () => {
 
       mockProrationRepository.updateProrationStatus.mockResolvedValueOnce(undefined);
 
-      await service.handleProrationPaymentSuccess("proration-123");
+      const result = await service.handleProrationPaymentSuccess("proration-123");
 
+      expect(result).toEqual({
+        success: true,
+        prorationId: "proration-123",
+        seatsApplied: 13,
+      });
       expect(mockProrationRepository.updateProrationStatus).toHaveBeenCalledWith("proration-123", "CHARGED", {
         chargedAt: expect.any(Date),
       });
